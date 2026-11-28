@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integração Gmail · SIFP</title>
+<meta name="description" content="Finalidade e limites da integração do SIFP com o Gmail (escopo gmail.readonly).">
+<link rel="icon" type="image/png" href="ativos/icone-32.png">
+<link rel="apple-touch-icon" href="ativos/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="in">
+<a href="index.html" aria-label="SIFP — página inicial"><img src="ativos/logo-escuro.png" alt="SIFP — Sistema de Inteligência Financeira e Patrimonial" width="116" height="40"></a>
+<nav aria-label="Principal"><a href="index.html">Início</a><a href="gmail.html" aria-current=page>Integração Gmail</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="seguranca.html">Segurança</a><a href="contato.html">Contato</a></nav></div></header>
+
+<main class="texto">
+
+<h2>Integração do SIFP com o Gmail</h2><div class="faixa-ouro"></div>
+<p class="meta">Atualizado em 27 de novembro de 2026</p>
+<p>O SIFP usa a API do Gmail com uma única finalidade: <b>trazer automaticamente, para a pasta de entrada do próprio titular, os documentos financeiros que bancos, operadoras e empresas enviam por e-mail</b> (faturas, extratos, comprovantes, notas fiscais), evitando que o titular precise baixá-los e salvá-los manualmente.</p>
+
+<h3>Permissão solicitada</h3>
+<table><tr><th>Escopo</th><td><code>https://www.googleapis.com/auth/gmail.readonly</code> — somente leitura</td></tr>
+<tr><th>Por que este escopo</th><td>É o menor escopo que permite listar mensagens e baixar anexos. O SIFP não precisa e não solicita permissão para enviar, alterar, excluir, arquivar, marcar ou criar mensagens e rascunhos. Se o Google devolver permissão mais ampla, o SIFP recusa a conexão.</td></tr></table>
+
+<h3>O que o SIFP faz</h3>
+<ul>
+<li>Consulta, a cada 15 minutos, mensagens <b>com anexo</b> dos <b>últimos 7 dias</b> enviadas por <b>remetentes que o titular cadastrou</b> numa lista de remetentes autorizados.</li>
+<li>Confere o remetente de cada mensagem (endereço ou domínio exato da lista). Mensagens de outros remetentes são ignoradas.</li>
+<li>Baixa apenas anexos dos tipos <b>PDF, XML, OFX, CSV, XLSX, TXT e imagens (JPG, PNG, WEBP)</b>, de até 15 MB, para a pasta local “SIFP Entrada”.</li>
+<li>Não baixa duas vezes o mesmo conteúdo (controle por identificador do anexo e por impressão digital SHA-256 do arquivo).</li>
+<li>Guarda um registro local do que já foi baixado (identificadores, nome do arquivo, data) para não repetir.</li>
+</ul>
+
+<h3>O que o SIFP não faz</h3>
+<ul>
+<li>Não envia, responde, encaminha, altera, apaga ou marca e-mails.</li>
+<li>Não lê para fins publicitários, não vende, não aluga e não compartilha dados com terceiros.</li>
+<li>Não grava o texto das mensagens: o Gmail entrega a mensagem ao SIFP para que ele localize os anexos, mas só o cabeçalho “De” e os anexos aceitos são aproveitados.</li>
+<li>Não usa dados do Gmail para treinar modelos de inteligência artificial nem para criar perfis de publicidade.</li>
+</ul>
+
+<h3>Controle do titular</h3>
+<ul>
+<li>A lista de remetentes autorizados é definida e alterada somente pelo titular.</li>
+<li>A conexão pode ser removida a qualquer momento no SIFP (opção “Remover e-mail”); o SIFP apaga as credenciais locais, desativa a integração e revoga a autorização no Google.</li>
+<li>O acesso também pode ser revogado em <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+</ul>
+
+<div class="nota"><p><b>Google API Services User Data Policy.</b> O uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google pelo SIFP obedecerão à <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p></div>
+<p>Detalhes completos na <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+</main>
+<footer><div class="in">
+<div><img src="ativos/logo-escuro.png" alt="SIFP" width="98" height="34"><br>
+© 2026 Eduardo, titular do SIFP · Sistema de uso pessoal · Atualizado em 27 de novembro de 2026</div>
+<div><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Serviço</a> · <a href="contato.html">Contato</a></div>
+</div></footer>
+</body>
+</html>

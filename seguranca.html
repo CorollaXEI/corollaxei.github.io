@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segurança · SIFP</title>
+<meta name="description" content="Medidas de segurança do SIFP e de sua integração com o Gmail.">
+<link rel="icon" type="image/png" href="ativos/icone-32.png">
+<link rel="apple-touch-icon" href="ativos/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="in">
+<a href="index.html" aria-label="SIFP — página inicial"><img src="ativos/logo-escuro.png" alt="SIFP — Sistema de Inteligência Financeira e Patrimonial" width="116" height="40"></a>
+<nav aria-label="Principal"><a href="index.html">Início</a><a href="gmail.html">Integração Gmail</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="seguranca.html" aria-current=page>Segurança</a><a href="contato.html">Contato</a></nav></div></header>
+
+<main class="">
+
+<h2>Informações de segurança</h2><div class="faixa-ouro"></div>
+<p>Medidas efetivamente implementadas no SIFP e em sua integração com o Gmail:</p>
+<div class="grade">
+<div class="cartao"><h3>Somente leitura</h3><p>Escopo <code>gmail.readonly</code>. A integração não consegue enviar, alterar ou apagar e-mails, e recusa permissões mais amplas.</p></div>
+<div class="cartao"><h3>Credenciais cifradas</h3><p>ID e segredo do cliente OAuth e token de renovação ficam cifrados pelo Windows (DPAPI), na pasta do perfil do usuário, fora do OneDrive. Nunca são exibidos nem gravados em registros de funcionamento.</p></div>
+<div class="cartao"><h3>Autorização segura</h3><p>Fluxo OAuth com PKCE e retorno apenas para o próprio computador (endereço local). Senhas do Google nunca passam pelo SIFP.</p></div>
+<div class="cartao"><h3>Remetentes autorizados</h3><p>Só baixa anexos de endereços ou domínios cadastrados pelo titular, com conferência exata do remetente.</p></div>
+<div class="cartao"><h3>Anexos controlados</h3><p>Tipos permitidos e limite de 15 MB; nomes de arquivo higienizados; nenhum arquivo é sobrescrito ou apagado; deduplicação por SHA-256.</p></div>
+<div class="cartao"><h3>Banco de dados</h3><p>Conexão cifrada com verificação de identidade do servidor; leitura de cópia de segurança quando a conexão falha, sem gravar.</p></div>
+<div class="cartao"><h3>Servidor local</h3><p>A interface do SIFP atende somente no próprio computador (127.0.0.1) e exige sessão válida.</p></div>
+<div class="cartao"><h3>Monitoramento</h3><p>Cada consulta é registrada (hora, contagens, tipo de erro, sem conteúdo). Falhas de autorização geram aviso para o titular, para que a integração não pare em silêncio.</p></div>
+</div>
+<h3>Reportar um problema de segurança</h3>
+<p>Se você identificar um problema que envolva este site ou a integração, escreva para <a href="contato.html">o contato</a> com o assunto “Segurança”.</p>
+
+</main>
+<footer><div class="in">
+<div><img src="ativos/logo-escuro.png" alt="SIFP" width="98" height="34"><br>
+© 2026 Eduardo, titular do SIFP · Sistema de uso pessoal · Atualizado em 27 de novembro de 2026</div>
+<div><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Serviço</a> · <a href="contato.html">Contato</a></div>
+</div></footer>
+</body>
+</html>

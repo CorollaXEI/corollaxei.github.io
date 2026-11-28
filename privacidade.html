@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · SIFP</title>
+<meta name="description" content="Como o SIFP trata dados, incluindo dados do Google: finalidade, armazenamento, retenção, LGPD e Uso Limitado.">
+<link rel="icon" type="image/png" href="ativos/icone-32.png">
+<link rel="apple-touch-icon" href="ativos/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="in">
+<a href="index.html" aria-label="SIFP — página inicial"><img src="ativos/logo-escuro.png" alt="SIFP — Sistema de Inteligência Financeira e Patrimonial" width="116" height="40"></a>
+<nav aria-label="Principal"><a href="index.html">Início</a><a href="gmail.html">Integração Gmail</a><a href="privacidade.html" aria-current=page>Privacidade</a><a href="termos.html">Termos</a><a href="seguranca.html">Segurança</a><a href="contato.html">Contato</a></nav></div></header>
+
+<main class="texto">
+
+<h2>Política de Privacidade</h2><div class="faixa-ouro"></div>
+<p class="meta">Última atualização: 27 de novembro de 2026 · Aplica-se ao SIFP — Sistema de Inteligência Financeira e Patrimonial</p>
+
+<h3>1. Quem é responsável</h3>
+<p>O SIFP é um sistema de uso pessoal desenvolvido e operado por <b>Eduardo, titular do SIFP</b> (o “titular”), que é o controlador dos dados tratados e também o único usuário do sistema. O SIFP não é oferecido ao público e não possui outros usuários. Contato: <a href="mailto:eduardodosreis.oliveirasantos@gmail.com">eduardodosreis.oliveirasantos@gmail.com</a>.</p>
+
+<h3>2. Quais dados do Google o SIFP acessa</h3>
+<p>Somente se o titular conectar o e-mail, o SIFP acessa a conta Gmail do próprio titular, com o escopo <code>gmail.readonly</code> (somente leitura). Os dados acessados são:</p>
+<ul>
+<li>a lista de mensagens que atendem à consulta: possuem anexo, foram recebidas nos últimos 7 dias e vêm de remetentes autorizados pelo titular;</li>
+<li>o cabeçalho “De” e a estrutura de cada mensagem, para identificar o remetente e localizar os anexos;</li>
+<li>os anexos de tipos aceitos (PDF, XML, OFX, CSV, XLSX, TXT, JPG, PNG, WEBP; até 15 MB).</li>
+</ul>
+<p>Para localizar os anexos, a API do Gmail entrega ao SIFP a mensagem completa, o que inclui o texto. O SIFP <b>não grava nem utiliza o texto das mensagens</b>; ele permanece apenas na memória durante a consulta.</p>
+
+<h3>3. Para que os dados são usados</h3>
+<p>Exclusivamente para <b>fornecer a função visível ao titular</b>: baixar documentos financeiros para a pasta de entrada do SIFP e, a partir deles, preparar lançamentos na contabilidade pessoal do titular, sempre com conferência. Os dados do Google <b>não</b> são usados para publicidade, perfilamento, venda, cessão, análise de mercado ou treinamento de modelos de inteligência artificial ou aprendizado de máquina.</p>
+
+<h3>4. Onde os dados ficam armazenados</h3>
+<table>
+<tr><th>Dado</th><th>Onde</th></tr>
+<tr><td>Anexos baixados</td><td>Pasta local “SIFP Entrada”, no computador do titular. Essa pasta está dentro da pasta do SIFP sincronizada pelo <b>OneDrive (Microsoft)</b>, na conta do próprio titular; por isso os arquivos também são sincronizados e armazenados pela Microsoft, conforme os termos do serviço contratado pelo titular.</td></tr>
+<tr><td>Registro do que já foi baixado</td><td>Arquivo local no perfil do usuário do Windows (identificadores da mensagem e do anexo, nome do arquivo, impressão digital SHA-256, data). Não contém o conteúdo dos documentos.</td></tr>
+<tr><td>Credenciais da integração (ID e segredo do cliente OAuth e token de renovação)</td><td>Arquivo local cifrado com a proteção do próprio Windows (DPAPI), na pasta do perfil do usuário, <b>fora</b> do OneDrive. O token de acesso, de curta duração, existe apenas em memória.</td></tr>
+<tr><td>Dados financeiros extraídos dos documentos (lançamentos, saldos)</td><td>No banco de dados PostgreSQL do SIFP, contratado e controlado pelo titular (Supabase, conexão cifrada com verificação de identidade do servidor), e em cópias de segurança e planilhas de análise do titular.</td></tr>
+</table>
+
+<h3>5. Compartilhamento e transferência</h3>
+<ul>
+<li>O SIFP <b>não vende, não aluga e não compartilha</b> dados com terceiros e não os transfere a outros aplicativos.</li>
+<li>Os provedores de infraestrutura contratados pelo próprio titular (OneDrive e Supabase) apenas armazenam os dados em nome dele.</li>
+<li>O SIFP possui uma função opcional, acionada <b>exclusivamente por decisão do titular</b>, em que um assistente de inteligência artificial (Claude, da Anthropic) lê arquivos da pasta de entrada para sugerir lançamentos. Essa leitura não é automática, não faz parte do ciclo de importação do Gmail e só ocorre quando o titular a solicita. O tratamento feito pelo assistente segue os termos do serviço que o titular contratou com a Anthropic.</li>
+<li>Nenhuma pessoa, além do titular, tem acesso aos dados do Google, salvo exigência legal.</li>
+</ul>
+
+<h3>6. Uso Limitado (Limited Use)</h3>
+<p>O uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google pelo SIFP obedecerão à <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Em particular, o SIFP: (a) usa os dados somente para a função descrita; (b) não os transfere a terceiros, salvo para prestar a função, por obrigação legal ou com consentimento do titular; (c) não os usa para publicidade; (d) não permite leitura humana por terceiros; e (e) não os usa para desenvolver, melhorar ou treinar modelos generalizados de IA/ML.</p>
+
+<h3>7. Segurança</h3>
+<p>Resumo: acesso somente leitura; credenciais cifradas pelo Windows; autorização OAuth com PKCE e retorno apenas para o próprio computador; arquivos nunca sobrescritos nem apagados pela integração; limites de tamanho e tipo de anexo; conexão cifrada com o Google e com o banco de dados. Veja a página de <a href="seguranca.html">Segurança</a>.</p>
+
+<h3>8. Retenção e exclusão</h3>
+<ul>
+<li><b>Anexos:</b> permanecem na pasta de entrada (e nas subpastas de arquivos lidos/descartados) até o titular excluí-los. O SIFP não apaga arquivos por conta própria.</li>
+<li><b>Dados financeiros:</b> permanecem no banco de dados e nas cópias de segurança enquanto o titular os mantiver, pois compõem o histórico financeiro e patrimonial.</li>
+<li><b>Credenciais:</b> são apagadas deste computador quando o titular escolhe “Remover e-mail”, ocasião em que o SIFP também revoga a autorização no Google.</li>
+<li>O titular pode excluir a qualquer momento os arquivos, os registros e as cópias que desejar.</li>
+</ul>
+
+<h3>9. Revogação do consentimento</h3>
+<p>O titular pode revogar o acesso (i) no SIFP, pela opção “Remover e-mail”; ou (ii) diretamente na conta Google, em <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Após a revogação, o SIFP deixa de acessar o Gmail e informa a necessidade de nova autorização, se ela for desejada.</p>
+
+<h3>10. Direitos dos titulares e LGPD</h3>
+<p>O tratamento observa a Lei Geral de Proteção de Dados (Lei 13.709/2018), com base no consentimento e na execução de atividade de interesse do próprio titular. Nos termos do art. 18, é possível solicitar confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamento e revogação do consentimento. Documentos financeiros podem conter dados de terceiros (por exemplo, pagadores ou favorecidos); quem se identificar nessa condição pode pedir esclarecimentos ou a eliminação desses dados pelo contato abaixo. Responderemos em até 15 dias.</p>
+
+<h3>11. Crianças</h3>
+<p>O SIFP não é direcionado a crianças e não coleta dados de crianças de forma intencional.</p>
+
+<h3>12. Alterações desta política</h3>
+<p>Esta política será atualizada quando o funcionamento do SIFP mudar, e a data de atualização será alterada no topo. Mudanças no uso de dados do Google serão refletidas antes de entrarem em vigor.</p>
+
+<h3>13. Contato</h3>
+<p>Eduardo, titular do SIFP · <a href="mailto:eduardodosreis.oliveirasantos@gmail.com">eduardodosreis.oliveirasantos@gmail.com</a></p>
+
+<hr>
+<h3>Summary in English</h3>
+<p>SIFP is a personal finance and wealth management system built and used by a single individual (the account holder). If the holder connects Gmail, SIFP requests only the read-only scope <code>gmail.readonly</code> and uses it solely to download financial-document attachments (PDF, XML, OFX, CSV, XLSX, TXT, images) from senders the holder explicitly authorized, into a local folder, so they can be turned into the holder's own bookkeeping entries. Message bodies are not stored or used. Credentials are stored encrypted with Windows DPAPI on the holder's computer. SIFP does not sell, share or transfer Google user data, does not use it for advertising, and does not use it to train AI/ML models. SIFP's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Access can be revoked at any time in SIFP or at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Contact: <a href="mailto:eduardodosreis.oliveirasantos@gmail.com">eduardodosreis.oliveirasantos@gmail.com</a>.</p>
+
+</main>
+<footer><div class="in">
+<div><img src="ativos/logo-escuro.png" alt="SIFP" width="98" height="34"><br>
+© 2026 Eduardo, titular do SIFP · Sistema de uso pessoal · Atualizado em 27 de novembro de 2026</div>
+<div><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Serviço</a> · <a href="contato.html">Contato</a></div>
+</div></footer>
+</body>
+</html>
